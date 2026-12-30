@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iris-platform"
+version = "1.0.0"
+description = "IRis — Hardened Reverse Engineering & Clean-Room Recompilation AI"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Belalingbi Steve", email = "belalingbi@gmail.com" },
+  { name = "CyberAnonymat Project", email = "cyberanonymat@gmail.com" }
+]
+keywords = ["reverse-engineering", "clean-room", "cybersecurity", "sbom", "multi-platform"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security"
+]
+
+[project.scripts]
+iris = "iris.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Belalingbi/"
+Repository = "https://github.com/Belalingbi/IRis"

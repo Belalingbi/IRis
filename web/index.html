@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRis — Reverse Engineering &amp; Clean-Room Recompilation AI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/assets/iris-logo.jpeg" alt="IRis Logo" class="logo" />
+      <div>
+        <h1>IRis</h1>
+        <p class="subtitle">Reverse Engineering &amp; Clean-Room Recompilation AI</p>
+      </div>
+    </div>
+    <div class="status-pill" id="health-pill">Vérification sécurité...</div>
+  </header>
+
+  <main class="container">
+    <section class="panel input-panel">
+      <h2>1. Ingestion &amp; Durcissement</h2>
+      <p class="muted">Importez un binaire (PE/EXE, ELF, Mach-O, APK/AAB, ZIP, ISO) ou testez avec un échantillon synthétique sécurisé.</p>
+
+      <div class="sample-bar">
+        <button type="button" class="btn secondary" data-sample="pe">Tester PE (.exe x64)</button>
+        <button type="button" class="btn secondary" data-sample="elf">Tester ELF (ARM64)</button>
+        <button type="button" class="btn secondary" data-sample="apk">Tester APK (Android)</button>
+      </div>
+
+      <label class="dropzone" for="file-input">
+        <input id="file-input" type="file" />
+        <span id="file-label">Glissez-déposez ou cliquez pour sélectionner un artefact (max 50 Mo)</span>
+      </label>
+
+      <div class="grid-2">
+        <label class="field">
+          <span>Nom de l'application cible</span>
+          <input id="app-name" type="text" value="IRisReborn" maxlength="64" />
+        </label>
+        <label class="field">
+          <span>Couleur principale</span>
+          <input id="primary-color" type="color" value="#00E5FF" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Directives Clean-Room (rebranding / périmètre)</span>
+        <input id="directive" type="text" placeholder="Ex: Moderniser l'interface, conserver le module de sync TLS" maxlength="500" />
+      </label>
+
+      <div class="targets-row">
+        <span>Cibles :</span>
+        <label><input type="checkbox" class="target-cb" value="windows" checked /> Windows</label>
+        <label><input type="checkbox" class="target-cb" value="macos" checked /> macOS</label>
+        <label><input type="checkbox" class="target-cb" value="linux" checked /> Linux</label>
+        <label><input type="checkbox" class="target-cb" value="android" checked /> Android</label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="btn-analyze">Analyser &amp; Synthétiser IR</button>
+        <button type="button" class="btn accent" id="btn-export" disabled>Exporter Projet Clean-Room (.zip)</button>
+      </div>
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+    </section>
+
+    <section class="panel results-panel">
+      <h2>2. Diagnostic Sécurité, IR &amp; SBOM</h2>
+      <div class="metrics-grid" id="metrics-grid">
+        <div class="metric"><span class="k">Format</span><span class="v" id="m-format">—</span></div>
+        <div class="metric"><span class="k">Architecture</span><span class="v" id="m-arch">—</span></div>
+        <div class="metric"><span class="k">Entropie</span><span class="v" id="m-entropy">—</span></div>
+        <div class="metric"><span class="k">Posture Sécurité</span><span class="v" id="m-posture">—</span></div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="security">Alertes &amp; Cybersécurité</button>
+        <button type="button" class="tab" data-tab="ir">IR &amp; Auto-Décision</button>
+        <button type="button" class="tab" data-tab="sbom">SBOM CycloneDX</button>
+        <button type="button" class="tab" data-tab="hardening">Défense Active</button>
+      </div>
+
+      <div class="tab-content" id="tab-security">
+        <ul id="findings-list" class="list"></ul>
+      </div>
+      <div class="tab-content hidden" id="tab-ir">
+        <pre id="ir-json" class="code-box">Aucune analyse exécutée.</pre>
+      </div>
+      <div class="tab-content hidden" id="tab-sbom">
+        <pre id="sbom-json" class="code-box">Aucun SBOM généré.</pre>
+      </div>
+      <div class="tab-content hidden" id="tab-hardening">
+        <ul id="hardening-list" class="list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>IRis v1.0.0 — Powered by <strong>Belalingbi Steve</strong> (CyberAnonymat Project)</span>
+    <span>Contact : belalingbi@gmail.com | belalingbi@europe.com | cyberanonymat@gmail.com</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
